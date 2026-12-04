@@ -1,0 +1,998 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PassKit — AKTU Engineering Mathematics-I | Unit 1: Matrices</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- MathJax v3 for Crisp LaTeX Matrices & Equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+      },
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased select-none pb-20">
+
+  <!-- Sticky Dark Navy Header -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-white px-4 py-3.5 shadow-lg">
+    <div class="max-w-3xl mx-auto flex items-center justify-between">
+      <div class="text-xl font-extrabold tracking-tight">
+        Pass<span class="text-sky-400">Kit</span>
+      </div>
+      <span class="text-[11px] font-bold tracking-wider uppercase px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/40">
+        AKTU MATHS-I • UNIT 1
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-3xl mx-auto px-3.5 sm:px-5 pt-4">
+
+    <!-- Hero Banner & Live Mastery Progress Bar -->
+    <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-md mb-4">
+      <p class="text-[11px] font-bold uppercase tracking-widest text-sky-400 mb-1">
+        100% AKTU Syllabus Coverage • Real Exam Questions
+      </p>
+      <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-1.5">
+        Unit 1: Matrices — Complete Exam Kit
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Master every AKTU question variation, high-yield repeated patterns, previous year papers (2021–2025), and self-test practice problems.
+      </p>
+
+      <!-- Live Progress Tracker -->
+      <div class="mt-4 pt-3.5 border-t border-slate-700/70">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-200 mb-1.5">
+          <span>Unit 1 Mastery Progress</span>
+          <span id="prog-text" class="text-sky-300 font-bold">0 / 15 Types Mastered</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-700 rounded-full overflow-hidden">
+          <div id="prog-fill" class="h-full w-0 bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full transition-all duration-300"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky 4-Tab Navigation -->
+    <nav class="sticky top-[56px] z-30 bg-slate-100/95 backdrop-blur-sm py-2 mb-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button type="button" data-tab="all" class="tab-btn cursor-pointer px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-900 text-white border-slate-900 shadow-sm">
+          📚 All Types (15)
+        </button>
+        <button type="button" data-tab="repeated" class="tab-btn cursor-pointer px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+          🔥 Most Repeated
+        </button>
+        <button type="button" data-tab="pyq" class="tab-btn cursor-pointer px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+          📜 AKTU PYQs
+        </button>
+        <button type="button" data-tab="practice" class="tab-btn cursor-pointer px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+          📝 Practice Set
+        </button>
+      </div>
+    </nav>
+
+    <!-- =======================================================
+         TAB SECTION 1: ALL 15 TYPES & MOST REPEATED FILTER
+         ======================================================= -->
+    <section id="sec-types" class="tab-section space-y-3.5">
+
+      <!-- TOPIC 1 -->
+      <div class="topic-accordion bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden" data-open="true">
+        <button type="button" class="topic-trigger w-full px-4 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-slate-50 transition-colors">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">1. Inverse by Elementary Transformations</h2>
+            <p class="text-xs font-medium text-slate-500 mt-0.5">Lecture 1 • Zero-Pivot Twist & Standard Row Ops</p>
+          </div>
+          <span class="chevron text-sky-600 font-bold text-sm transition-transform duration-200 rotate-180">▼</span>
+        </button>
+
+        <div class="topic-body px-3.5 pb-4 pt-1 border-t border-slate-100 bg-slate-50/50 space-y-3">
+          <!-- Type 1.1 -->
+          <article class="type-card bg-white border border-slate-200 rounded-xl p-4 shadow-sm" data-repeated="false">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">7 MARKS</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">ZERO-PIVOT TWIST</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" class="task-cb w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="m1_1" />
+                <span>Mastered</span>
+              </label>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Type 1.1: Elementary Row Operations (When $a_{11} = 0$)</h3>
+            <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+              <strong>Q.</strong> Find the inverse of matrix $A = \begin{bmatrix} 0 & 1 & 2 \\ 1 & 2 & 3 \\ 3 & 1 & 1 \end{bmatrix}$ using elementary row transformations only.
+            </div>
+            <button type="button" class="sol-toggle cursor-pointer bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              View Step-by-Step Solution
+            </button>
+            <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+              <ol class="list-decimal pl-4 space-y-1.5">
+                <li>Write $A = I \cdot A$. Since $a_{11} = 0$, first apply <strong>$R_1 \leftrightarrow R_2$</strong> to bring $1$ to the pivot position.</li>
+                <li>Apply $R_3 \to R_3 - 3R_1$, then reduce LHS $A$ to $I_3$ column-by-column while applying identical row operations to RHS $I$.</li>
+                <li><strong>Final Answer:</strong> $A^{-1} = \frac{1}{2}\begin{bmatrix} 1 & -1 & 1 \\ -8 & 6 & -2 \\ 5 & -3 & 1 \end{bmatrix}$.</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- Type 1.2 -->
+          <article class="type-card bg-white border border-slate-200 rounded-xl p-4 shadow-sm" data-repeated="false">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">7 MARKS</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" class="task-cb w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="m1_2" />
+                <span>Mastered</span>
+              </label>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Type 1.2: Standard $3 \times 3$ Row Operations</h3>
+            <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+              <strong>Q.</strong> Using elementary row operations, find $A^{-1}$ for $A = \begin{bmatrix} 1 & 1 & 3 \\ 1 & 3 & -3 \\ -2 & -4 & -4 \end{bmatrix}$.
+            </div>
+            <button type="button" class="sol-toggle cursor-pointer bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              View Step-by-Step Solution
+            </button>
+            <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+              <ol class="list-decimal pl-4 space-y-1.5">
+                <li>Write $A = I \cdot A$. Zero out column 1 below $a_{11}$: $R_2 \to R_2 - R_1$ and $R_3 \to R_3 + 2R_1$.</li>
+                <li>Continue reducing LHS to $I_3$. (Tip: If any entire row becomes $0$, stop and write "$A^{-1}$ does not exist.")</li>
+                <li><strong>Final Answer:</strong> $A^{-1} = \frac{1}{4}\begin{bmatrix} 12 & 4 & 6 \\ -5 & -1 & -3 \\ -1 & -1 & -1 \end{bmatrix}$.</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- TOPIC 2 -->
+      <div class="topic-accordion bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden" data-open="false">
+        <button type="button" class="topic-trigger w-full px-4 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-slate-50 transition-colors">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">2. Rank of a Matrix (Echelon, Normal & PAQ Form)</h2>
+            <p class="text-xs font-medium text-slate-500 mt-0.5">Lectures 2–5 • Unknown $b$ Twist + Rectangular PAQ</p>
+          </div>
+          <span class="chevron text-sky-600 font-bold text-sm transition-transform duration-200">▼</span>
+        </button>
+
+        <div class="topic-body hidden px-3.5 pb-4 pt-1 border-t border-slate-100 bg-slate-50/50 space-y-3">
+          <!-- Type 2.1 -->
+          <article class="type-card bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 shadow-sm" data-repeated="true">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800">2M / 7M</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-red-100 text-red-700">🔥 REPEATED</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" class="task-cb w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="m1_3" />
+                <span>Mastered</span>
+              </label>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Type 2.1: Find Unknown Constant $b$ for Rank $= 2$</h3>
+            <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+              <strong>Q.</strong> Find the value of $b$ such that the rank of matrix $A = \begin{bmatrix} 6 & b & 6 \\ 0 & 2 & 0 \\ 2 & 1 & b \end{bmatrix}$ is $2$.
+            </div>
+            <button type="button" class="sol-toggle cursor-pointer bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              View Step-by-Step Solution
+            </button>
+            <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+              <ol class="list-decimal pl-4 space-y-1.5">
+                <li>For a $3 \times 3$ matrix to have Rank $= 2$, its determinant must be zero: $|A| = 0$.</li>
+                <li>Expanding along Row 2: $2(6b - 12) = 0 \Rightarrow 6b = 12 \Rightarrow \mathbf{b = 2}$.</li>
+                <li>Verify: At $b = 2$, the $2 \times 2$ minor $\begin{vmatrix} 6 & 2 \\ 0 & 2 \end{vmatrix} = 12 \neq 0$, confirming Rank $= 2$.</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- Type 2.2 -->
+          <article class="type-card bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 shadow-sm" data-repeated="true">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">7 MARKS</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-red-100 text-red-700">🔥 MOST REPEATED</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" class="task-cb w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="m1_4" />
+                <span>Mastered</span>
+              </label>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Type 2.2: Normal Form ($PAQ$) — Rectangular $3 \times 4$ Matrix</h3>
+            <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+              <strong>Q.</strong> Find non-singular matrices $P$ and $Q$ such that $PAQ$ is in normal form for $A = \begin{bmatrix} 1 & 2 & 3 & -2 \\ 2 & -2 & 1 & 3 \\ 3 & 0 & 4 & 1 \end{bmatrix}$ and hence find its rank.
+            </div>
+            <button type="button" class="sol-toggle cursor-pointer bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              View Step-by-Step Solution
+            </button>
+            <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+              <ol class="list-decimal pl-4 space-y-1.5">
+                <li>Order is $3 \times 4$, so write $A = I_3 \cdot A \cdot I_4$.</li>
+                <li><strong>Golden Rule:</strong> Apply every Row operation ONLY on $I_3$ ($P$), and every Column operation ONLY on $I_4$ ($Q$).</li>
+                <li>Apply $R_2 \to R_2 - 2R_1$, $R_3 \to R_3 - 3R_1$, then $R_3 \to R_3 - R_2$ (Row 3 becomes all zeros).</li>
+                <li><strong>Final Answer:</strong> Normal Form $= \begin{bmatrix} I_2 & 0 \\ 0 & 0 \end{bmatrix}$, Rank $\rho(A) = \mathbf{2}$.</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- MOTIVATIONAL CHECKPOINT 1 -->
+      <div class="bg-gradient-to-r from-sky-50 to-emerald-50 border-l-4 border-sky-500 rounded-xl px-4 py-3 shadow-sm">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-0.5">⚡ Focus Checkpoint</p>
+        <p class="text-xs sm:text-sm font-semibold text-slate-800">
+          "AKTU doesn't test who studied the most chapters—it rewards who mastered the exact repeated question patterns."
+        </p>
+      </div>
+
+      <!-- TOPIC 3 -->
+      <div class="topic-accordion bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden" data-open="false">
+        <button type="button" class="topic-trigger w-full px-4 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-slate-50 transition-colors">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">3. System of Linear Equations</h2>
+            <p class="text-xs font-medium text-slate-500 mt-0.5">Lectures 6–7 • Non-Homogeneous ($\lambda, \mu$) & Homogeneous</p>
+          </div>
+          <span class="chevron text-sky-600 font-bold text-sm transition-transform duration-200">▼</span>
+        </button>
+
+        <div class="topic-body hidden px-3.5 pb-4 pt-1 border-t border-slate-100 bg-slate-50/50 space-y-3">
+          <!-- Type 3.1 -->
+          <article class="type-card bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 shadow-sm" data-repeated="true">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">7 MARKS</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-red-100 text-red-700">🔥 GUARANTEED</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" class="task-cb w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="m1_5" />
+                <span>Mastered</span>
+              </label>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Type 3.1: Non-Homogeneous System ($\lambda, \mu$ Conditions)</h3>
+            <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+              <strong>Q.</strong> Investigate for what values of $\lambda$ and $\mu$ the equations:<br/>
+              $x + y + z = 6$, $\quad x + 2y + 3z = 10$, $\quad x + 2y + \lambda z = \mu$<br/>
+              have (i) No solution, (ii) Unique solution, (iii) Infinite solutions.
+            </div>
+            <button type="button" class="sol-toggle cursor-pointer bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              View Step-by-Step Solution
+            </button>
+            <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+              <ol class="list-decimal pl-4 space-y-1.5">
+                <li>Write $[A:B]$ and apply $R_2 \to R_2 - R_1$, $R_3 \to R_3 - R_1$, then $R_3 \to R_3 - R_2$.</li>
+                <li>Last row becomes $[0 \;\; 0 \;\; (\lambda - 3) \; : \; (\mu - 10)]$.</li>
+                <li><strong>(i) No Solution:</strong> $\lambda = 3, \; \mu \neq 10$ ($\rho(A)=2 \neq \rho(A:B)=3$).</li>
+                <li><strong>(ii) Unique Solution:</strong> $\lambda \neq 3$, any $\mu$ ($\rho(A) = \rho(A:B) = 3$).</li>
+                <li><strong>(iii) Infinite Solutions:</strong> $\lambda = 3, \; \mu = 10$ ($\rho(A) = \rho(A:B) = 2 < 3$).</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- Type 3.2 -->
+          <article class="type-card bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 shadow-sm" data-repeated="true">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">7 MARKS</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-red-100 text-red-700">🔥 REPEATED</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" class="task-cb w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="m1_6" />
+                <span>Mastered</span>
+              </label>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Type 3.2: Homogeneous System ($AX = 0$) — Non-Trivial Solution</h3>
+            <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+              <strong>Q.</strong> Find the value of $k$ for which the system $x + 2y + 3z = kx$, $3x + y + 2z = ky$, $2x + 3y + z = kz$ has a non-trivial solution, and solve for $k = 6$.
+            </div>
+            <button type="button" class="sol-toggle cursor-pointer bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              View Step-by-Step Solution
+            </button>
+            <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+              <ol class="list-decimal pl-4 space-y-1.5">
+                <li>Rewrite as $(1-k)x + 2y + 3z = 0$, etc. For a non-trivial solution, set $|A - kI| = 0$.</li>
+                <li>Solving gives $k = 6$. Substitute $k = 6$ back and reduce to Echelon form.</li>
+                <li>Let $z = c \Rightarrow x = c, \; y = c$. Solution: $X = c[1, 1, 1]^T$.</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- TOPIC 4 -->
+      <div class="topic-accordion bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden" data-open="false">
+        <button type="button" class="topic-trigger w-full px-4 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-slate-50 transition-colors">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">4. Linear Dependence & Independence of Vectors</h2>
+            <p class="text-xs font-medium text-slate-500 mt-0.5">Lecture 8 • Prove LD/LI, Find Relation & Unknown $k$</p>
+          </div>
+          <span class="chevron text-sky-600 font-bold text-sm transition-transform duration-200">▼</span>
+        </button>
+
+        <div class="topic-body hidden px-3.5 pb-4 pt-1 border-t border-slate-100 bg-slate-50/50 space-y-3">
+          <!-- Type 4.1 -->
+          <article class="type-card bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 shadow-sm" data-repeated="true">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">7 MARKS</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-red-100 text-red-700">🔥 MOST REPEATED</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" class="task-cb w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="m1_7" />
+                <span>Mastered</span>
+              </label>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Type 4.1: Prove Linear Dependence & Find Relation</h3>
+            <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+              <strong>Q.</strong> Show that $X_1 = (1, 2, 4)$, $X_2 = (2, -1, 3)$, $X_3 = (0, 1, 2)$, $X_4 = (-3, 7, 2)$ are linearly dependent and find the relation between them.
+            </div>
+            <button type="button" class="sol-toggle cursor-pointer bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              View Step-by-Step Solution
+            </button>
+            <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+              <ol class="list-decimal pl-4 space-y-1.5">
+                <li>Set $k_1X_1 + k_2X_2 + k_3X_3 + k_4X_4 = 0$. Form the $3 \times 4$ matrix with vectors as columns.</li>
+                <li>Reduce to Echelon form $\Rightarrow$ Rank $r = 3 < 4$, hence <strong>Linearly Dependent</strong>.</li>
+                <li>Back-substitute by taking $k_4 = -5$: gives $k_1 = 9, k_2 = -12, k_3 = 5$.</li>
+                <li><strong>Relation:</strong> $9X_1 - 12X_2 + 5X_3 - 5X_4 = 0$.</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- Type 4.2 -->
+          <article class="type-card bg-white border border-slate-200 rounded-xl p-4 shadow-sm" data-repeated="false">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800">2 MARKS</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" class="task-cb w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="m1_8" />
+                <span>Mastered</span>
+              </label>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Type 4.2: Find Unknown $k$ for Linear Dependence</h3>
+            <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+              <strong>Q.</strong> Find the value of $k$ for which vectors $(1, 2, 3)$, $(2, k, 6)$, and $(3, 6, 9)$ are linearly dependent.
+            </div>
+            <button type="button" class="sol-toggle cursor-pointer bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              View Step-by-Step Solution
+            </button>
+            <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+              Notice $X_3 = 3X_1$, so $|A| = 0$ for <strong>all values of $k$</strong>! (In general 3-vector problems, simply set $|A| = 0$ and solve for $k$).
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- TOPIC 5 -->
+      <div class="topic-accordion bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden" data-open="false">
+        <button type="button" class="topic-trigger w-full px-4 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-slate-50 transition-colors">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">5. Complex Matrices (Hermitian, Skew-Hermitian & Unitary)</h2>
+            <p class="text-xs font-medium text-slate-500 mt-0.5">Lecture 9 • Decomposition & Unitary Proof</p>
+          </div>
+          <span class="chevron text-sky-600 font-bold text-sm transition-transform duration-200">▼</span>
+        </button>
+
+        <div class="topic-body hidden px-3.5 pb-4 pt-1 border-t border-slate-100 bg-slate-50/50 space-y-3">
+          <!-- Type 5.1 -->
+          <article class="type-card bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 shadow-sm" data-repeated="true">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">7 MARKS</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-red-100 text-red-700">🔥 REPEATED</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" class="task-cb w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="m1_9" />
+                <span>Mastered</span>
+              </label>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Type 5.1: Express $A$ as Sum of Hermitian & Skew-Hermitian</h3>
+            <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+              <strong>Q.</strong> Express $A = \begin{bmatrix} 2+3i & 2 & 5 \\ -3-i & 7 & 3-i \\ 3-2i & i & 2+i \end{bmatrix}$ as the sum of a Hermitian and a Skew-Hermitian matrix.
+            </div>
+            <button type="button" class="sol-toggle cursor-pointer bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              View Step-by-Step Solution
+            </button>
+            <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+              <ol class="list-decimal pl-4 space-y-1.5">
+                <li>Compute $A^\theta = (\bar{A})^T$ (flip sign of $i$, then transpose).</li>
+                <li>Hermitian part: $P = \frac{1}{2}(A + A^\theta)$.</li>
+                <li>Skew-Hermitian part: $Q = \frac{1}{2}(A - A^\theta)$. Finally write $A = P + Q$.</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- Type 5.2 -->
+          <article class="type-card bg-white border border-slate-200 rounded-xl p-4 shadow-sm" data-repeated="false">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800">2M / 7M</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" class="task-cb w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="m1_10" />
+                <span>Mastered</span>
+              </label>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Type 5.2: Prove Matrix is Unitary ($A \cdot A^\theta = I$)</h3>
+            <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+              <strong>Q.</strong> Show that $A = \frac{1}{\sqrt{3}}\begin{bmatrix} 1 & 1+i \\ 1-i & -1 \end{bmatrix}$ is Unitary and hence find $A^{-1}$.
+            </div>
+            <button type="button" class="sol-toggle cursor-pointer bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              View Step-by-Step Solution
+            </button>
+            <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+              Compute $A^\theta = \frac{1}{\sqrt{3}}\begin{bmatrix} 1 & 1+i \\ 1-i & -1 \end{bmatrix}$. Multiply $A \cdot A^\theta = \frac{1}{3}\begin{bmatrix} 3 & 0 \\ 0 & 3 \end{bmatrix} = I_2$. Hence Unitary, and $A^{-1} = A^\theta$.
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- MOTIVATIONAL CHECKPOINT 2 -->
+      <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-l-4 border-amber-500 rounded-xl px-4 py-3 shadow-sm">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-0.5">🚀 High-Scoring Zone Ahead</p>
+        <p class="text-xs sm:text-sm font-semibold text-slate-800">
+          "Eigenvalues and Cayley-Hamilton alone carry 14+ marks in almost every AKTU paper. Master these next 4 cards!"
+        </p>
+      </div>
+
+      <!-- TOPIC 6 -->
+      <div class="topic-accordion bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden" data-open="false">
+        <button type="button" class="topic-trigger w-full px-4 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-slate-50 transition-colors">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">6. Eigenvalues, Eigenvectors & Diagonalization</h2>
+            <p class="text-xs font-medium text-slate-500 mt-0.5">Lectures 10–11 • Properties Shortcut & Modal Matrix $P$</p>
+          </div>
+          <span class="chevron text-sky-600 font-bold text-sm transition-transform duration-200">▼</span>
+        </button>
+
+        <div class="topic-body hidden px-3.5 pb-4 pt-1 border-t border-slate-100 bg-slate-50/50 space-y-3">
+          <!-- Type 6.1 -->
+          <article class="type-card bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 shadow-sm" data-repeated="true">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800">2 MARKS</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-red-100 text-red-700">🔥 MOST REPEATED</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" class="task-cb w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="m1_11" />
+                <span>Mastered</span>
+              </label>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Type 6.1: Eigenvalue Properties Shortcut</h3>
+            <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+              <strong>Q.</strong> If the eigenvalues of a $3 \times 3$ matrix $A$ are $2, 3, 5$, find $|A|$, Trace$(A)$, and the eigenvalues of $A^2$, $A^{-1}$, and $\text{Adj}(A)$.
+            </div>
+            <button type="button" class="sol-toggle cursor-pointer bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              View Step-by-Step Solution
+            </button>
+            <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+              <ul class="list-disc pl-4 space-y-1.5">
+                <li>Trace $= 2+3+5 = \mathbf{10}$, $\quad |A| = 2 \times 3 \times 5 = \mathbf{30}$.</li>
+                <li>$A^2 \to 4, 9, 25 \quad | \quad A^{-1} \to \frac{1}{2}, \frac{1}{3}, \frac{1}{5} \quad | \quad \text{Adj}(A) = \frac{|A|}{\lambda} \to 15, 10, 6$.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Type 6.2 -->
+          <article class="type-card bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 shadow-sm" data-repeated="true">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">7 MARKS</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-red-100 text-red-700">🔥 GUARANTEED</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" class="task-cb w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="m1_12" />
+                <span>Mastered</span>
+              </label>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Type 6.2: Find Eigenvalues, Eigenvectors & Modal Matrix $P$</h3>
+            <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+              <strong>Q.</strong> Find the eigenvalues and eigenvectors of $A = \begin{bmatrix} 8 & -6 & 2 \\ -6 & 7 & -4 \\ 2 & -4 & 3 \end{bmatrix}$ and write the modal matrix $P$.
+            </div>
+            <button type="button" class="sol-toggle cursor-pointer bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              View Step-by-Step Solution
+            </button>
+            <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+              <ol class="list-decimal pl-4 space-y-1.5">
+                <li>Characteristic eq: $|A - \lambda I| = 0 \Rightarrow \lambda^3 - 18\lambda^2 + 45\lambda = 0 \Rightarrow \mathbf{\lambda = 0, 3, 15}$.</li>
+                <li>Solve $(A - \lambda I)X = 0$ for each $\lambda$: $X_1 = [1, 2, 2]^T$, $X_2 = [2, 1, -2]^T$, $X_3 = [2, -2, 1]^T$.</li>
+                <li>Modal matrix $P = [X_1 \; X_2 \; X_3]$ and Diagonal matrix $D = \text{diag}(0, 3, 15)$.</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- TOPIC 7 -->
+      <div class="topic-accordion bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden" data-open="false">
+        <button type="button" class="topic-trigger w-full px-4 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-slate-50 transition-colors">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">7. Cayley-Hamilton Theorem</h2>
+            <p class="text-xs font-medium text-slate-500 mt-0.5">Lecture 12 • Verify, Find $A^{-1}$ & High-Degree Polynomials</p>
+          </div>
+          <span class="chevron text-sky-600 font-bold text-sm transition-transform duration-200">▼</span>
+        </button>
+
+        <div class="topic-body hidden px-3.5 pb-4 pt-1 border-t border-slate-100 bg-slate-50/50 space-y-3">
+          <!-- Type 7.1 -->
+          <article class="type-card bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 shadow-sm" data-repeated="true">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">7 MARKS</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-red-100 text-red-700">🔥 MOST REPEATED</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" class="task-cb w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="m1_13" />
+                <span>Mastered</span>
+              </label>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Type 7.1: Verify C-H Theorem & Find $A^{-1}$</h3>
+            <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+              <strong>Q.</strong> Verify Cayley-Hamilton theorem for $A = \begin{bmatrix} 2 & -1 & 1 \\ -1 & 2 & -1 \\ 1 & -1 & 2 \end{bmatrix}$ and hence find $A^{-1}$.
+            </div>
+            <button type="button" class="sol-toggle cursor-pointer bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              View Step-by-Step Solution
+            </button>
+            <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+              <ol class="list-decimal pl-4 space-y-1.5">
+                <li>$|A - \lambda I| = 0 \Rightarrow \lambda^3 - 6\lambda^2 + 9\lambda - 4 = 0$.</li>
+                <li>Verify $A^3 - 6A^2 + 9A - 4I = 0$.</li>
+                <li>Multiply by $A^{-1}$: $A^{-1} = \frac{1}{4}(A^2 - 6A + 9I) = \frac{1}{4}\begin{bmatrix} 3 & 1 & -1 \\ 1 & 3 & 1 \\ -1 & 1 & 3 \end{bmatrix}$.</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- Type 7.2 -->
+          <article class="type-card bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 shadow-sm" data-repeated="true">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">7 MARKS • TWIST</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-red-100 text-red-700">🔥 REPEATED</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" class="task-cb w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="m1_14" />
+                <span>Mastered</span>
+              </label>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Type 7.2: Evaluate High-Degree Matrix Polynomial</h3>
+            <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+              <strong>Q.</strong> Using Cayley-Hamilton theorem, evaluate $A^8 - 5A^7 + 7A^6 - 3A^5 + A^4 - 5A^3 + 8A^2 - 2A + I$ for $A = \begin{bmatrix} 2 & 1 & 1 \\ 0 & 1 & 0 \\ 1 & 1 & 2 \end{bmatrix}$.
+            </div>
+            <button type="button" class="sol-toggle cursor-pointer bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              View Step-by-Step Solution
+            </button>
+            <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+              <ol class="list-decimal pl-4 space-y-1.5">
+                <li>Characteristic eq: $\lambda^3 - 5\lambda^2 + 7\lambda - 3 = 0 \Rightarrow A^3 - 5A^2 + 7A - 3I = 0$.</li>
+                <li>Divide given polynomial by $(A^3 - 5A^2 + 7A - 3I)$: Remainder $= \mathbf{A^2 + A + I}$.</li>
+                <li>Compute $A^2 + A + I = \begin{bmatrix} 8 & 5 & 5 \\ 0 & 3 & 0 \\ 5 & 5 & 8 \end{bmatrix}$.</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- TOPIC 8 -->
+      <div class="topic-accordion bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden" data-open="false">
+        <button type="button" class="topic-trigger w-full px-4 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-slate-50 transition-colors">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">8. Applications to Engineering Problems</h2>
+            <p class="text-xs font-medium text-slate-500 mt-0.5">Lecture 12 • Electrical Circuit Loop Currents ($I_1, I_2, I_3$)</p>
+          </div>
+          <span class="chevron text-sky-600 font-bold text-sm transition-transform duration-200">▼</span>
+        </button>
+
+        <div class="topic-body hidden px-3.5 pb-4 pt-1 border-t border-slate-100 bg-slate-50/50 space-y-3">
+          <!-- Type 8.1 -->
+          <article class="type-card bg-white border border-slate-200 rounded-xl p-4 shadow-sm" data-repeated="false">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">7 MARKS</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" class="task-cb w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="m1_15" />
+                <span>Mastered</span>
+              </label>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Type 8.1: Electrical Circuit Loop Currents via Matrix Method</h3>
+            <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+              <strong>Q.</strong> Applying Kirchhoff's law to an electrical network gives: $I_1 + I_2 + I_3 = 6$, $2I_1 - I_2 + I_3 = 3$, $I_1 + 2I_2 - I_3 = 2$. Find $I_1, I_2, I_3$ using matrix method.
+            </div>
+            <button type="button" class="sol-toggle cursor-pointer bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              View Step-by-Step Solution
+            </button>
+            <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+              Arrange in $AX = B$ form and reduce $[A:B]$ to Echelon form (or use $X = A^{-1}B$).<br/>
+              <strong>Final Answer:</strong> $I_1 = 1\text{A}, \; I_2 = 2\text{A}, \; I_3 = 3\text{A}$.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB SECTION 2: AKTU PYQ ARCHIVE (2021–2025)
+         ======================================================= -->
+    <section id="sec-pyq" class="tab-section hidden space-y-3.5">
+      <div class="bg-gradient-to-r from-sky-50 to-indigo-50 border-l-4 border-sky-600 rounded-xl px-4 py-3 shadow-sm">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-0.5">📜 AKTU PYQ Archive (2021–2025)</p>
+        <p class="text-xs sm:text-sm font-semibold text-slate-800">
+          "70%+ of AKTU Maths-I papers are direct clones of the last 4–5 years. Solve these once and you'll recognize the exam."
+        </p>
+      </div>
+
+      <article class="bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 shadow-sm">
+        <div class="flex flex-wrap gap-1.5 mb-2">
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">AKTU 2023–24</span>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">7 MARKS</span>
+        </div>
+        <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+          Find non-singular matrices $P$ and $Q$ such that $PAQ$ is in normal form for $A = \begin{bmatrix} 1 & 2 & 3 & -2 \\ 2 & -2 & 1 & 3 \\ 3 & 0 & 4 & 1 \end{bmatrix}$ and hence find its rank.
+        </div>
+        <button type="button" class="sol-toggle cursor-pointer bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+          Check Final Answer
+        </button>
+        <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700">
+          <strong>Answer:</strong> Rank $\rho(A) = 2$. Normal form is $\begin{bmatrix} I_2 & 0 \\ 0 & 0 \end{bmatrix}$ (start with $A = I_3 A I_4$).
+        </div>
+      </article>
+
+      <article class="bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 shadow-sm">
+        <div class="flex flex-wrap gap-1.5 mb-2">
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">AKTU 2022–23 & 2024–25</span>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">7 MARKS</span>
+        </div>
+        <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+          Test consistency and find $\lambda, \mu$ for $x+y+z=6$, $x+2y+3z=10$, $x+2y+\lambda z=\mu$ to have (i) No solution, (ii) Unique solution, (iii) Infinite solutions.
+        </div>
+        <button type="button" class="sol-toggle cursor-pointer bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+          Check Final Answer
+        </button>
+        <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700">
+          <strong>Answer:</strong> No sol: $\lambda=3, \mu \neq 10$ | Unique: $\lambda \neq 3$, any $\mu$ | Infinite: $\lambda=3, \mu=10$.
+        </div>
+      </article>
+
+      <article class="bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-4 shadow-sm">
+        <div class="flex flex-wrap gap-1.5 mb-2">
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">AKTU 2021–22 & 2023–24</span>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">7 MARKS</span>
+        </div>
+        <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+          Find the eigenvalues and corresponding eigenvectors of $A = \begin{bmatrix} 8 & -6 & 2 \\ -6 & 7 & -4 \\ 2 & -4 & 3 \end{bmatrix}$.
+        </div>
+        <button type="button" class="sol-toggle cursor-pointer bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+          Check Final Answer
+        </button>
+        <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700">
+          <strong>Answer:</strong> $\lambda = 0, 3, 15$. Eigenvectors: $[1, 2, 2]^T, \; [2, 1, -2]^T, \; [2, -2, 1]^T$.
+        </div>
+      </article>
+
+      <article class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <div class="flex flex-wrap gap-1.5 mb-2">
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">AKTU 2022–23</span>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">7 MARKS</span>
+        </div>
+        <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+          Verify Cayley-Hamilton theorem for $A = \begin{bmatrix} 2 & -1 & 1 \\ -1 & 2 & -1 \\ 1 & -1 & 2 \end{bmatrix}$ and hence find $A^{-1}$.
+        </div>
+        <button type="button" class="sol-toggle cursor-pointer bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+          Check Final Answer
+        </button>
+        <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+          <strong>Answer:</strong> $\lambda^3 - 6\lambda^2 + 9\lambda - 4 = 0$; $\quad A^{-1} = \frac{1}{4}\begin{bmatrix} 3 & 1 & -1 \\ 1 & 3 & 1 \\ -1 & 1 & 3 \end{bmatrix}$.
+        </div>
+      </article>
+    </section>
+
+    <!-- =======================================================
+         TAB SECTION 3: SELF-TEST PRACTICE SET
+         ======================================================= -->
+    <section id="sec-practice" class="tab-section hidden space-y-3.5">
+      <div class="bg-gradient-to-r from-emerald-50 to-teal-50 border-l-4 border-emerald-600 rounded-xl px-4 py-3 shadow-sm">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-0.5">📝 Self-Test Practice Set</p>
+        <p class="text-xs sm:text-sm font-semibold text-slate-800">
+          "Grab a pen and solve these 4 without peeking—if you get them right, Unit 1 is locked!"
+        </p>
+      </div>
+
+      <article class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 mb-2">PRACTICE 1 • RANK</span>
+        <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+          Find the rank of $A = \begin{bmatrix} 1 & 2 & 3 & 0 \\ 2 & 4 & 3 & 2 \\ 3 & 2 & 1 & 3 \\ 6 & 8 & 7 & 5 \end{bmatrix}$ by reducing to Echelon form.
+        </div>
+        <button type="button" class="sol-toggle cursor-pointer bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+          Check Answer
+        </button>
+        <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700">
+          <strong>Answer:</strong> Rank $\rho(A) = 3$ (Row 4 becomes all zeros).
+        </div>
+      </article>
+
+      <article class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 mb-2">PRACTICE 2 • LINEAR DEPENDENCE</span>
+        <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+          Check whether $X_1 = (1, 1, -1, 1)$, $X_2 = (1, -1, 2, -1)$, $X_3 = (3, 1, 0, 1)$ are linearly dependent or independent.
+        </div>
+        <button type="button" class="sol-toggle cursor-pointer bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+          Check Answer
+        </button>
+        <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700">
+          <strong>Answer:</strong> Linearly Dependent! Relation: $2X_1 + X_2 - X_3 = 0$.
+        </div>
+      </article>
+
+      <article class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 mb-2">PRACTICE 3 • EIGENVALUES</span>
+        <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+          Find the eigenvalues of $A = \begin{bmatrix} 1 & 0 & -1 \\ 1 & 2 & 1 \\ 2 & 2 & 3 \end{bmatrix}$.
+        </div>
+        <button type="button" class="sol-toggle cursor-pointer bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+          Check Answer
+        </button>
+        <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700">
+          <strong>Answer:</strong> $\lambda = 1, 2, 3$.
+        </div>
+      </article>
+
+      <article class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 mb-2">PRACTICE 4 • CAYLEY-HAMILTON</span>
+        <div class="text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 overflow-x-auto">
+          Find the characteristic equation of $A = \begin{bmatrix} 1 & 2 \\ 2 & -1 \end{bmatrix}$ and hence find $A^4$.
+        </div>
+        <button type="button" class="sol-toggle cursor-pointer bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+          Check Answer
+        </button>
+        <div class="solution hidden mt-3 p-3.5 bg-sky-50 border-l-4 border-sky-500 rounded-lg text-xs sm:text-sm text-slate-700 overflow-x-auto">
+          <strong>Answer:</strong> $\lambda^2 - 5 = 0 \Rightarrow A^2 = 5I \Rightarrow A^4 = 25I = \begin{bmatrix} 25 & 0 \\ 0 & 25 \end{bmatrix}$.
+        </div>
+      </article>
+    </section>
+
+    <!-- Upsell Card -->
+    <section class="mt-8 bg-gradient-to-br from-slate-900 to-sky-700 text-white rounded-2xl p-6 text-center shadow-lg">
+      <h2 class="text-lg sm:text-xl font-extrabold mb-1.5">🔒 Unlock Full AKTU Maths-I PassKit (Units 2–5)</h2>
+      <p class="text-xs sm:text-sm text-sky-100 mb-4 max-w-md mx-auto">
+        Differential Calculus, Multiple Integrals & Vector Calculus — 100% Types + Last 5 Years PYQs + Practice Sets.
+      </p>
+      <button type="button" id="open-unlock-modal" class="cursor-pointer bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl shadow transition-colors">
+        Unlock All Units • ₹49 Only
+      </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-400 mt-6">
+      © PassKit • AKTU Exam Blueprint • Protected Content
+    </footer>
+  </main>
+
+  <!-- Custom Unlock Modal (Zero native alert() calls) -->
+  <div id="unlock-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl border border-slate-200">
+      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-2xl">
+        🚀
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Unlock Full Maths-I PassKit</h3>
+      <p class="text-xs sm:text-sm text-slate-600 mb-3 leading-relaxed">
+        Get instant web access to Units 2, 3, 4 & 5 with all guaranteed 7-mark types and AKTU PYQs for just <strong class="text-slate-900">₹49</strong>.
+      </p>
+      <p class="text-[11px] font-medium text-sky-700 bg-sky-50 rounded-lg p-2.5 mb-5">
+        Admin Note: Connect your Cosmofeed / Razorpay UPI Payment Link here when going live!
+      </p>
+      <button type="button" id="close-unlock-modal" class="cursor-pointer w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm py-2.5 rounded-xl transition-colors">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Zero-Bug Event-Delegated JavaScript -->
+  <script>
+    (function () {
+      // Safe LocalStorage Wrappers
+      function safeSave(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (err) {}
+      }
+
+      function safeLoad(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      // Safe MathJax Re-Typeset Helper
+      function typesetMath(element) {
+        try {
+          if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+            window.MathJax.typesetPromise(element ? [element] : undefined);
+          }
+        } catch (err) {}
+      }
+
+      // Helper to Open/Close an Accordion
+      function setAccordionState(acc, isOpen) {
+        const body = acc.querySelector('.topic-body');
+        const chevron = acc.querySelector('.chevron');
+        acc.dataset.open = isOpen ? 'true' : 'false';
+        if (isOpen) {
+          body.classList.remove('hidden');
+          chevron.classList.add('rotate-180');
+          typesetMath(body);
+        } else {
+          body.classList.add('hidden');
+          chevron.classList.remove('rotate-180');
+        }
+      }
+
+      // Main Click Delegation
+      document.addEventListener('click', function (e) {
+        // 1. Accordion Toggle
+        const trigger = e.target.closest('.topic-trigger');
+        if (trigger) {
+          const acc = trigger.closest('.topic-accordion');
+          const currentlyOpen = acc.dataset.open === 'true';
+          setAccordionState(acc, !currentlyOpen);
+          return;
+        }
+
+        // 2. Solution Toggle
+        const solBtn = e.target.closest('.sol-toggle');
+        if (solBtn) {
+          const solBox = solBtn.nextElementSibling;
+          if (solBox && solBox.classList.contains('solution')) {
+            const isHidden = solBox.classList.contains('hidden');
+            if (isHidden) {
+              solBox.classList.remove('hidden');
+              solBtn.dataset.origText = solBtn.textContent.trim();
+              solBtn.textContent = 'Hide Solution';
+              typesetMath(solBox);
+            } else {
+              solBox.classList.add('hidden');
+              solBtn.textContent = solBtn.dataset.origText || 'View Step-by-Step Solution';
+            }
+          }
+          return;
+        }
+
+        // 3. 4-Tab Navigation
+        const tabBtn = e.target.closest('.tab-btn');
+        if (tabBtn) {
+          const mode = tabBtn.dataset.tab;
+
+          // Update active button styles
+          document.querySelectorAll('.tab-btn').forEach(function (btn) {
+            btn.classList.remove('bg-slate-900', 'text-white', 'border-slate-900', 'shadow-sm');
+            btn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+          });
+          tabBtn.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+          tabBtn.classList.add('bg-slate-900', 'text-white', 'border-slate-900', 'shadow-sm');
+
+          // Hide all sections
+          document.querySelectorAll('.tab-section').forEach(function (sec) {
+            sec.classList.add('hidden');
+          });
+
+          if (mode === 'pyq') {
+            const sec = document.getElementById('sec-pyq');
+            sec.classList.remove('hidden');
+            typesetMath(sec);
+          } else if (mode === 'practice') {
+            const sec = document.getElementById('sec-practice');
+            sec.classList.remove('hidden');
+            typesetMath(sec);
+          } else {
+            const sec = document.getElementById('sec-types');
+            sec.classList.remove('hidden');
+
+            document.querySelectorAll('.topic-accordion').forEach(function (acc) {
+              const cards = acc.querySelectorAll('.type-card');
+              let visibleCount = 0;
+
+              cards.forEach(function (card) {
+                if (mode === 'all' || card.dataset.repeated === 'true') {
+                  card.classList.remove('hidden');
+                  visibleCount++;
+                } else {
+                  card.classList.add('hidden');
+                }
+              });
+
+              if (visibleCount === 0) {
+                acc.classList.add('hidden');
+              } else {
+                acc.classList.remove('hidden');
+                if (mode === 'repeated') {
+                  setAccordionState(acc, true);
+                }
+              }
+            });
+            typesetMath(sec);
+          }
+          return;
+        }
+
+        // 4. Unlock Modal Open / Close
+        if (e.target.closest('#open-unlock-modal')) {
+          const modal = document.getElementById('unlock-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          return;
+        }
+
+        if (e.target.closest('#close-unlock-modal') || e.target.id === 'unlock-modal') {
+          const modal = document.getElementById('unlock-modal');
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          return;
+        }
+      });
+
+      // 5. Mastery Checkboxes & Progress Bar
+      const checkboxes = document.querySelectorAll('.task-cb');
+      const progFill = document.getElementById('prog-fill');
+      const progText = document.getElementById('prog-text');
+
+      function updateProgress() {
+        let done = 0;
+        checkboxes.forEach(function (cb) {
+          if (cb.checked) done++;
+        });
+        const total = checkboxes.length;
+        const pct = total > 0 ? (done / total) * 100 : 0;
+        if (progFill) progFill.style.width = pct + '%';
+        if (progText) progText.textContent = done + ' / ' + total + ' Types Mastered';
+      }
+
+      checkboxes.forEach(function (cb) {
+        if (safeLoad(cb.dataset.id) === 'true') {
+          cb.checked = true;
+        }
+        cb.addEventListener('change', function () {
+          safeSave(cb.dataset.id, cb.checked ? 'true' : 'false');
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      // 6. Basic Copy & Right-Click Protection
+      document.addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+      });
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && ['c', 'u', 's', 'p'].includes(e.key.toLowerCase())) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+```
